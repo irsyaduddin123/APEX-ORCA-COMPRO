@@ -2,6 +2,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CompanyProfileController;
+use App\Http\Controllers\Admin\HomePageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +46,12 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
+
+    Route::get('/home-page', [HomePageController::class, 'index'])
+    ->name('admin.home-page');
+
+    Route::put('/home-page', [HomePageController::class, 'update'])
+    ->name('admin.home-page.update');
 
     // Route::get('/company-profile', function () {
     //     return view('admin.company-profile');

@@ -26,10 +26,30 @@ class CompanyProfileController extends Controller
         $validated = $request->validate([
             'company_name' => 'required|string|max:255',
             'tagline' => 'nullable|string|max:255',
+            'logo' => 'nullable|string|max:255',
+
+            'hero_label' => 'nullable|string|max:255',
+            'hero_description' => 'nullable|string',
+            'hero_image' => 'nullable|string|max:255',
+
+            'about_heading' => 'nullable|string|max:255',
             'about' => 'nullable|string',
+            'about_second' => 'nullable|string',
+            'about_image' => 'nullable|string|max:255',
+
+            'about_page_heading' => 'nullable|string|max:255',
+            'about_page_description' => 'nullable|string',
+            'vision' => 'nullable|string',
+            'mission' => 'nullable|string',
+
+            'contact_heading' => 'nullable|string|max:255',
+            'contact_description' => 'nullable|string',
             'email' => 'nullable|email|max:255',
             'phone' => 'nullable|string|max:50',
             'address' => 'nullable|string',
+
+            'home_contact_heading' => 'nullable|string|max:255',
+            'home_contact_description' => 'nullable|string',
         ]);
 
         CompanyProfile::updateOrCreate(

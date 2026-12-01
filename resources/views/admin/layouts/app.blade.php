@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <style>
         * {
@@ -95,6 +97,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <aside class="admin-sidebar">
@@ -103,12 +106,27 @@
         </a>
 
         <div class="admin-menu">
-            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
-            <a href="{{ route('admin.company-profile') }}">Company Profile</a>
+
+            <a href="{{ route('admin.dashboard') }}"
+                class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                Dashboard
+            </a>
+
+            <a href="{{ route('admin.home-page') }}"
+                class="{{ request()->routeIs('admin.home-page*') ? 'active' : '' }}">
+                Home Page
+            </a>
+
+            <a href="{{ route('admin.company-profile') }}"
+                class="{{ request()->routeIs('admin.company-profile*') ? 'active' : '' }}">
+                Company Profile
+            </a>
+
             <a href="#">Collections</a>
             <a href="#">Gallery</a>
             <a href="#">Messages</a>
             <a href="#">Settings</a>
+
         </div>
     </aside>
 
@@ -137,4 +155,5 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
