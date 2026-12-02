@@ -4,6 +4,8 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AboutPageController;
 use App\Http\Controllers\Admin\CompanyProfileController;
 use App\Http\Controllers\Admin\HomePageController;
+use App\Http\Controllers\Admin\ContactPageController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -32,11 +34,11 @@ Route::get('/collections', function () {
 })->name('collections');
 
 // Contact
-Route::get('/contact', function () {
-    return view('contact');
-})->name('contact');
+// Route::get('/contact', function () {
+//     return view('contact');
+// })->name('contact');
 
-
+Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 /*
 |--------------------------------------------------------------------------
 | ADMIN DASHBOARD
@@ -60,6 +62,12 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
     Route::put('/about-page', [AboutPageController::class, 'update'])
         ->name('admin.about-page.update');
+
+    Route::get('/contact-page', [ContactPageController::class, 'index'])
+        ->name('admin.contact-page');
+
+        Route::put('/contact-page', [ContactPageController::class, 'update'])
+        ->name('admin.contact-page.update');
 
     // Route::get('/company-profile', function () {
     //     return view('admin.company-profile');

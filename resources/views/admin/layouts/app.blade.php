@@ -126,6 +126,14 @@
                 About Page
             </a>
 
+            <li class="nav-item">
+                <a href="{{ route('admin.contact-page') }}"
+                    class="nav-link {{ request()->routeIs('admin.contact-page*') ? 'active' : '' }}">
+                    <i class="nav-icon fas fa-address-book"></i>
+                    <p>Contact Page</p>
+                </a>
+            </li>
+
             <a href="#">Collections</a>
             <a href="#">Gallery</a>
             <a href="#">Messages</a>
