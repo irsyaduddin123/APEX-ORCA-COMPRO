@@ -1,6 +1,7 @@
-
 <?php
 
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\Admin\AboutPageController;
 use App\Http\Controllers\Admin\CompanyProfileController;
 use App\Http\Controllers\Admin\HomePageController;
 use App\Http\Controllers\HomeController;
@@ -14,15 +15,16 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Home
-Route::get('/', [HomeController::class,'index'])->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 // Route::get('/', function () {
 //     return view('home');
 // })->name('home');
 
 // About
-Route::get('/about', function () {
-    return view('about');
-})->name('about');
+// Route::get('/about', function () {
+//     return view('about');
+// })->name('about');
+Route::get('/about', [AboutController::class, 'index'])->name('about');
 
 // Collections
 Route::get('/collections', function () {
@@ -48,20 +50,26 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     })->name('admin.dashboard');
 
     Route::get('/home-page', [HomePageController::class, 'index'])
-    ->name('admin.home-page');
+        ->name('admin.home-page');
 
     Route::put('/home-page', [HomePageController::class, 'update'])
-    ->name('admin.home-page.update');
+        ->name('admin.home-page.update');
+
+    Route::get('/about-page', [AboutPageController::class, 'index'])
+        ->name('admin.about-page');
+
+    Route::put('/about-page', [AboutPageController::class, 'update'])
+        ->name('admin.about-page.update');
 
     // Route::get('/company-profile', function () {
     //     return view('admin.company-profile');
     // })->name('admin.company-profile');
 
     Route::get('/company-profile', [CompanyProfileController::class, 'index'])
-    ->name('admin.company-profile');
+        ->name('admin.company-profile');
 
     Route::put('/company-profile', [CompanyProfileController::class, 'update'])
-    ->name('admin.company-profile.update');
+        ->name('admin.company-profile.update');
 });
 
 
@@ -78,4 +86,4 @@ Route::middleware('auth')->group(function () {
 
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

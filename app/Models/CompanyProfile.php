@@ -38,5 +38,9 @@ class CompanyProfile extends Model
         // Home - Contact
         'home_contact_heading',
         'home_contact_description',
+
+        'about_page_label',
+        'about_page_paragraph2',
+        'about_page_paragraph3',
     ];
 }

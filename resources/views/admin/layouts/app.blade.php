@@ -121,6 +121,10 @@
                 class="{{ request()->routeIs('admin.company-profile*') ? 'active' : '' }}">
                 Company Profile
             </a>
+            <a href="{{ route('admin.about-page') }}"
+                class="{{ request()->routeIs('admin.about-page*') ? 'active' : '' }}">
+                About Page
+            </a>
 
             <a href="#">Collections</a>
             <a href="#">Gallery</a>
