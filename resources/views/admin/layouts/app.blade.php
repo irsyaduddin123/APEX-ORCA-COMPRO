@@ -142,9 +142,11 @@
                 </a>
             </li>
 
-            <a href="#">Collections</a>
-            <a href="#">Gallery</a>
-            <a href="#">Messages</a>
+            <a href="{{ route('admin.collections') }}"
+                class="nav-link {{ request()->routeIs('admin.collections*') ? 'active' : '' }}">
+                <i class="fas fa-layer-group nav-icon"></i>
+                <p>Collections</p>
+            </a>
             <a href="#">Settings</a>
 
         </div>

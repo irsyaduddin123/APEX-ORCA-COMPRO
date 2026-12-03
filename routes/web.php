@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AboutPageController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CompanyProfileController;
 use App\Http\Controllers\Admin\GalleryPageController;
 use App\Http\Controllers\Admin\HomePageController;
@@ -90,6 +91,25 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
     Route::patch('/gallery/{gallery}/toggle-active', [GalleryPageController::class, 'toggleStatus'])
         ->name('admin.gallery.status');
+
+    // Categories
+    Route::get('/categories', [CategoryController::class, 'index'])
+        ->name('admin.categories');
+
+    Route::post('/categories', [CategoryController::class, 'store'])
+        ->name('admin.categories.store');
+
+    Route::put('/categories/{category}', [CategoryController::class, 'update'])
+        ->name('admin.categories.update');
+
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
+        ->name('admin.categories.destroy');
+
+    Route::patch('/categories/{category}/status', [CategoryController::class, 'toggleStatus'])
+        ->name('admin.categories.status');
+
+    Route::get('/collections', [CategoryController::class, 'index'])
+        ->name('admin.collections');
 
     // Route::get('/company-profile', function () {
     //     return view('admin.company-profile');
