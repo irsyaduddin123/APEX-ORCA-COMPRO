@@ -300,6 +300,49 @@
     </section>
 
 
+    {{-- Gallery Section --}}
+    <section class="gallery-section">
+        <div class="container">
+
+            <div class="gallery-section-header">
+                <div>
+                    <p class="section-label">APEX ORCA GALLERY</p>
+                    <h2>CAPTURE THE <span>MOMENT.</span></h2>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                @forelse ($galleries as $gallery)
+                    <div class="col-md-4">
+                        <div class="gallery-card">
+
+                            <div class="gallery-image">
+                                <img src="{{ asset('storage/' . $gallery->image) }}" alt="{{ $gallery->title }}">
+                            </div>
+
+                            <div class="gallery-info">
+                                <h4>{{ $gallery->title }}</h4>
+
+                                @if ($gallery->description)
+                                    <p>{{ $gallery->description }}</p>
+                                @endif
+                            </div>
+
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-12">
+                        <p class="text-muted">
+                            Gallery photos will be available soon.
+                        </p>
+                    </div>
+                @endforelse
+            </div>
+
+        </div>
+    </section>
+
+
     {{-- CONTACT SECTION --}}
     <section class="contact-section" id="contact">
 

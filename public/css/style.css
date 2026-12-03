@@ -857,3 +857,129 @@ body {
     position: relative;
     z-index: 2;
 }
+
+
+/* =========================
+   GALLERY SECTION
+========================= */
+
+.gallery-section {
+    padding: 100px 0;
+    background: #101114;
+}
+
+.gallery-section-header {
+    margin-bottom: 45px;
+}
+
+.gallery-section-header h2 {
+    color: #ffffff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.gallery-section-header h2 span {
+    color: #1769FF;
+}
+
+.gallery-card {
+    height: 100%;
+    background: #18191d;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-6px);
+}
+
+.gallery-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.gallery-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-card:hover .gallery-image img {
+    transform: scale(1.06);
+}
+
+.gallery-info {
+    padding: 22px;
+}
+
+.gallery-info h4 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.gallery-info p {
+    color: #a5a5a5;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* GALLERY PAGE */
+.gallery-page {
+    padding: 100px 0;
+    background: #101114;
+    min-height: 70vh;
+}
+
+.gallery-page-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.gallery-page-header h1 {
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.gallery-page-header h1 span {
+    color: #1769FF;
+}
+
+.gallery-page-header > p:last-child {
+    color: #a5a5a5;
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.gallery-page .gallery-card {
+    height: 100%;
+    background: #18191d;
+    overflow: hidden;
+}
+
+.gallery-page .gallery-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.gallery-page .gallery-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.gallery-page .gallery-card:hover .gallery-image img {
+    transform: scale(1.06);
+}

@@ -134,6 +134,14 @@
                 </a>
             </li>
 
+            <li class="nav-item">
+                <a href="{{ route('admin.gallery') }}"
+                    class="nav-link {{ request()->routeIs('admin.gallery*') ? 'active' : '' }}">
+                    <i class="nav-icon fas fa-images"></i>
+                    <p>Gallery</p>
+                </a>
+            </li>
+
             <a href="#">Collections</a>
             <a href="#">Gallery</a>
             <a href="#">Messages</a>
