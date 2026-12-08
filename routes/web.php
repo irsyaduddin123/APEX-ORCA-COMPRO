@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\GalleryPageController;
 use App\Http\Controllers\Admin\HomePageController;
 use App\Http\Controllers\Admin\ContactPageController;
 use App\Http\Controllers\Admin\ProductController;
+use \App\Http\Controllers\ProductDetailController;
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
@@ -28,6 +29,8 @@ Route::get('/about', [AboutController::class, 'index'])->name('about');
 
 // Collections
 Route::get('/collections', [CollectionController::class, 'index'])->name('collections');
+
+Route::get('/product/{slug}', [ProductDetailController::class, 'show'])->name('product.detail');
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 

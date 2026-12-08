@@ -21,9 +21,12 @@ class ProductController extends Controller
             'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'stock' => 'required|integer|min:0',
+            'sizes' => 'nullable|array',
+            'sizes.*' => 'required|in:S,M,L,XL,XXL',
         ]);
 
         $validated['slug'] = Str::slug($validated['name']);
+        $validated['sizes'] = $validated['sizes'] ?? [];
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')
@@ -46,9 +49,12 @@ class ProductController extends Controller
             'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'stock' => 'required|integer|min:0',
+            'sizes' => 'nullable|array',
+            'sizes.*' => 'required|in:S,M,L,XL,XXL',
         ]);
 
         $validated['slug'] = Str::slug($validated['name']);
+        $validated['sizes'] = $validated['sizes'] ?? [];
 
         if ($request->hasFile('image')) {
             if ($product->image) {

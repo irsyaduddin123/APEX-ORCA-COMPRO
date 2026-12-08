@@ -15,6 +15,7 @@ class Product extends Model
         'description',
         'image',
         'stock',
+        'sizes',
         'is_active',
     ];
 
@@ -22,6 +23,7 @@ class Product extends Model
         'price' => 'decimal:2',
         'discount_price' => 'decimal:2',
         'is_active' => 'boolean',
+        'sizes' => 'array',
     ];
 
     public function category()

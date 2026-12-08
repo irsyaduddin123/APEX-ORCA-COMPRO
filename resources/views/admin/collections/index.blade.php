@@ -1,4 +1,3 @@
-
 @extends('admin.layouts.app')
 
 @section('content')
@@ -18,8 +17,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="fw-bold mb-0">Product Categories</h5>
 
-                <button class="btn btn-primary btn-sm"
-                    data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
                     <i class="fas fa-plus me-1"></i> Add Category
                 </button>
             </div>
@@ -53,8 +51,7 @@
                                             @endif
                                         </td>
                                         <td>
-                                            <button class="btn btn-sm btn-warning"
-                                                data-bs-toggle="modal"
+                                            <button class="btn btn-sm btn-warning" data-bs-toggle="modal"
                                                 data-bs-target="#editCategory{{ $category->id }}">
                                                 <i class="fas fa-edit"></i> Edit
                                             </button>
@@ -95,8 +92,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="fw-bold mb-0">Products</h5>
 
-                <button type="button" class="btn btn-primary"
-                    data-bs-toggle="modal" data-bs-target="#addProductModal">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
                     <i class="fas fa-plus me-1"></i> Add Product
                 </button>
             </div>
@@ -123,9 +119,8 @@
                                     <td>{{ $key + 1 }}</td>
                                     <td>
                                         @if ($product->image)
-                                            <img src="{{ asset('storage/' . $product->image) }}"
-                                                width="55" height="55"
-                                                style="object-fit: cover; border-radius: 8px;">
+                                            <img src="{{ asset('storage/' . $product->image) }}" width="55"
+                                                height="55" style="object-fit: cover; border-radius: 8px;">
                                         @else
                                             <span class="text-muted">No Image</span>
                                         @endif
@@ -154,8 +149,8 @@
                                         @endif
 
                                         {{-- Toggle Product Status --}}
-                                        <form action="{{ route('admin.products.status', $product->id) }}"
-                                            method="POST" class="mt-2">
+                                        <form action="{{ route('admin.products.status', $product->id) }}" method="POST"
+                                            class="mt-2">
                                             @csrf
                                             @method('PATCH')
 
@@ -167,8 +162,7 @@
                                     </td>
                                     <td>
                                         <div class="d-flex gap-2">
-                                            <button type="button" class="btn btn-sm btn-warning"
-                                                data-bs-toggle="modal"
+                                            <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal"
                                                 data-bs-target="#editProductModal{{ $product->id }}">
                                                 <i class="fas fa-edit"></i>Edit
                                             </button>
@@ -205,34 +199,30 @@
         <div class="modal fade" id="editCategory{{ $category->id }}" tabindex="-1">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <form action="{{ route('admin.categories.update', $category->id) }}"
-                        method="POST">
+                    <form action="{{ route('admin.categories.update', $category->id) }}" method="POST">
                         @csrf
                         @method('PUT')
 
                         <div class="modal-header">
                             <h5 class="modal-title fw-bold">Edit Category</h5>
-                            <button type="button" class="btn-close"
-                                data-bs-dismiss="modal"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
 
                         <div class="modal-body">
                             <div class="mb-3">
                                 <label class="form-label">Category Name</label>
-                                <input type="text" name="name" class="form-control"
-                                    value="{{ $category->name }}" required>
+                                <input type="text" name="name" class="form-control" value="{{ $category->name }}"
+                                    required>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label">Description</label>
-                                <textarea name="description" class="form-control"
-                                    rows="3">{{ $category->description }}</textarea>
+                                <textarea name="description" class="form-control" rows="3">{{ $category->description }}</textarea>
                             </div>
                         </div>
 
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary"
-                                data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                             <button type="submit" class="btn btn-primary">
                                 Update Category
                             </button>
@@ -248,22 +238,21 @@
         <div class="modal fade" id="editProductModal{{ $product->id }}" tabindex="-1">
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
-                    <form action="{{ route('admin.products.update', $product->id) }}"
-                        method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('admin.products.update', $product->id) }}" method="POST"
+                        enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
                         <div class="modal-header">
                             <h5 class="modal-title fw-bold">Edit Product</h5>
-                            <button type="button" class="btn-close"
-                                data-bs-dismiss="modal"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
 
                         <div class="modal-body">
                             <div class="mb-3">
                                 <label class="form-label">Product Name</label>
-                                <input type="text" name="name" class="form-control"
-                                    value="{{ $product->name }}" required>
+                                <input type="text" name="name" class="form-control" value="{{ $product->name }}"
+                                    required>
                             </div>
 
                             <div class="mb-3">
@@ -294,22 +283,45 @@
 
                             <div class="mb-3">
                                 <label class="form-label">Stock</label>
-                                <input type="number" name="stock" class="form-control"
-                                    value="{{ $product->stock }}" min="0" required>
+                                <input type="number" name="stock" class="form-control" value="{{ $product->stock }}"
+                                    min="0" required>
+                            </div>
+                            {{-- Product Sizes --}}
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Available Sizes</label>
+
+                                <div class="d-flex flex-wrap gap-3">
+                                    @foreach (['S', 'M', 'L', 'XL', 'XXL'] as $size)
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="sizes[]"
+                                                value="{{ $size }}"
+                                                id="edit_size_{{ $product->id }}_{{ $size }}"
+                                                {{ in_array($size, $product->sizes ?? []) ? 'checked' : '' }}>
+
+                                            <label class="form-check-label"
+                                                for="edit_size_{{ $product->id }}_{{ $size }}">
+                                                {{ $size }}
+                                            </label>
+                                        </div>
+                                    @endforeach
+                                </div>
+
+                                <small class="text-muted">
+                                    Select the sizes available for this product.
+                                </small>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label">Current Image</label>
                                 @if ($product->image)
                                     <div class="mb-2">
-                                        <img src="{{ asset('storage/' . $product->image) }}"
-                                            width="100" class="rounded">
+                                        <img src="{{ asset('storage/' . $product->image) }}" width="100"
+                                            class="rounded">
                                     </div>
                                 @endif
 
                                 <label class="form-label">Replace Image (Optional)</label>
-                                <input type="file" name="image" class="form-control"
-                                    accept="image/*">
+                                <input type="file" name="image" class="form-control" accept="image/*">
                             </div>
 
                             <div class="mb-3">
@@ -319,8 +331,7 @@
                         </div>
 
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary"
-                                data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                             <button type="submit" class="btn btn-primary">
                                 Update Product
                             </button>
@@ -340,27 +351,24 @@
 
                     <div class="modal-header">
                         <h5 class="modal-title fw-bold">Add New Category</h5>
-                        <button type="button" class="btn-close"
-                            data-bs-dismiss="modal"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
                     <div class="modal-body">
                         <div class="mb-3">
                             <label class="form-label">Category Name</label>
-                            <input type="text" name="name" class="form-control"
-                                placeholder="Enter category name" required>
+                            <input type="text" name="name" class="form-control" placeholder="Enter category name"
+                                required>
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Description</label>
-                            <textarea name="description" class="form-control"
-                                rows="3" placeholder="Enter category description"></textarea>
+                            <textarea name="description" class="form-control" rows="3" placeholder="Enter category description"></textarea>
                         </div>
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary"
-                            data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                         <button type="submit" class="btn btn-primary">
                             Save Category
                         </button>
@@ -374,14 +382,12 @@
     <div class="modal fade" id="addProductModal" tabindex="-1">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
-                <form action="{{ route('admin.products.store') }}"
-                    method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
                     <div class="modal-header">
                         <h5 class="modal-title fw-bold">Add New Product</h5>
-                        <button type="button" class="btn-close"
-                            data-bs-dismiss="modal"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
                     <div class="modal-body">
@@ -405,39 +411,56 @@
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Price (Rp)</label>
-                                <input type="number" name="price" class="form-control"
-                                    min="0" required>
+                                <input type="number" name="price" class="form-control" min="0" required>
                             </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Discount Price (Rp)</label>
-                                <input type="number" name="discount_price"
-                                    class="form-control" min="0">
+                                <input type="number" name="discount_price" class="form-control" min="0">
                             </div>
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Stock</label>
-                            <input type="number" name="stock" class="form-control"
-                                min="0" value="0" required>
+                            <input type="number" name="stock" class="form-control" min="0" value="0"
+                                required>
+                        </div>
+
+                        {{-- Product Sizes --}}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Available Sizes</label>
+
+                            <div class="d-flex flex-wrap gap-3">
+                                @foreach (['S', 'M', 'L', 'XL', 'XXL'] as $size)
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="sizes[]"
+                                            value="{{ $size }}" id="add_size_{{ $size }}">
+
+                                        <label class="form-check-label" for="add_size_{{ $size }}">
+                                            {{ $size }}
+                                        </label>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <small class="text-muted">
+                                Select the sizes available for this product.
+                            </small>
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Product Image</label>
-                            <input type="file" name="image" class="form-control"
-                                accept="image/*">
+                            <input type="file" name="image" class="form-control" accept="image/*">
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Description</label>
-                            <textarea name="description" rows="4"
-                                class="form-control"></textarea>
+                            <textarea name="description" rows="4" class="form-control"></textarea>
                         </div>
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary"
-                            data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                         <button type="submit" class="btn btn-primary">
                             Save Product
                         </button>

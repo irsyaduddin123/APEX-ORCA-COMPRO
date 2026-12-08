@@ -1,62 +1,156 @@
-
 @extends('layouts.app')
 
 @section('title', 'Collections | APEX ORCA')
 
 @section('content')
 
-<section class="collections-page">
-    <div class="container">
+    <section class="collections-page">
+        <div class="container">
 
-        <div class="collections-page-heading">
-            <p class="section-label">APEX ORCA COLLECTIONS</p>
+            <div class="collections-page-heading">
+                <p class="section-label">APEX ORCA COLLECTIONS</p>
 
-            <h1>
-                MADE FOR<br>
-                EVERY MOVEMENT.
-            </h1>
+                <h1>
+                    MADE FOR<br>
+                    EVERY MOVEMENT.
+                </h1>
 
-            <p>
-                Explore our sportswear categories, designed to
-                support your performance and active lifestyle.
-            </p>
+                <p>
+                    Explore our sportswear categories, designed to
+                    support your performance and active lifestyle.
+                </p>
+            </div>
+
+            {{-- Categories --}}
+            <div class="collections-page-grid">
+
+                @forelse ($categories as $category)
+                    <div class="collection-page-card">
+
+                        @if ($category->products->first()?->image)
+                            <img src="{{ asset('storage/' . $category->products->first()->image) }}"
+                                alt="{{ $category->name }}">
+                        @else
+                            <div class="collection-page-placeholder">
+                                <span>{{ strtoupper($category->name) }}</span>
+                            </div>
+                        @endif
+
+                        <div class="collection-page-info">
+                            <h2>{{ strtoupper($category->name) }}</h2>
+
+                            <p>
+                                {{ $category->description ?: 'Explore our ' . $category->name . ' collection.' }}
+                            </p>
+
+                            <p>
+                                {{ $category->products->count() }} Products
+                            </p>
+                        </div>
+
+                    </div>
+
+                @empty
+
+                    <p>No collections available yet.</p>
+                @endforelse
+
+            </div>
+
+            <div class="collection-filter mt-5">
+
+                <p class="section-label">FILTER BY CATEGORY</p>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+
+                    <a href="{{ route('collections') }}"
+                        class="btn {{ !$selectedCategory ? 'btn-primary' : 'btn-outline-light' }}">
+                        All Products
+                    </a>
+
+                    @foreach ($categories as $category)
+                        <a href="{{ route('collections', ['category' => $category->slug]) }}"
+                            class="btn {{ $selectedCategory === $category->slug ? 'btn-primary' : 'btn-outline-light' }}">
+                            {{ $category->name }}
+                        </a>
+                    @endforeach
+
+                </div>
+
+            </div>
+
+            <div class="mt-5">
+                <p class="section-label">OUR PRODUCTS</p>
+                <h2>EXPLORE THE COLLECTION</h2>
+
+                <div class="row g-4 mt-3">
+
+                    @forelse ($products as $product)
+                        <div class="col-md-4 col-lg-3">
+                            <div class="product-card">
+
+
+                                <a href="{{ route('product.detail', $product->slug) }}"
+                                    class="product-card text-decoration-none d-block">
+
+                                    @if ($product->image)
+                                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
+                                            class="img-fluid w-100">
+                                    @else
+                                        <div class="product-image-placeholder">
+                                            No Image
+                                        </div>
+                                    @endif
+
+                                    <div class="product-info mt-3">
+                                        <p class="text-muted small mb-1">
+                                            {{ $product->category->name ?? 'Collection' }}
+                                        </p>
+
+                                        <h5>{{ $product->name }}</h5>
+
+                                        @if ($product->discount_price)
+                                            <p>
+                                                <span class="text-decoration-line-through text-muted">
+                                                    Rp {{ number_format($product->price, 0, ',', '.') }}
+                                                </span>
+
+                                                <strong class="ms-2">
+                                                    Rp {{ number_format($product->discount_price, 0, ',', '.') }}
+                                                </strong>
+                                            </p>
+                                        @else
+                                            <strong>
+                                                Rp {{ number_format($product->price, 0, ',', '.') }}
+                                            </strong>
+                                        @endif
+
+                                        @if ($product->description)
+                                            <p class="text-muted small mt-2">
+                                                {{ $product->description }}
+                                            </p>
+                                        @endif
+
+                                        <span class="small fw-bold">VIEW DETAILS →</span>
+                                    </div>
+
+                                </a>
+
+
+                            </div>
+                        </div>
+
+                    @empty
+
+                        <div class="col-12">
+                            <p>No products available yet.</p>
+                        </div>
+                    @endforelse
+
+                </div>
+            </div>
+
         </div>
-
-        <div class="collections-page-grid">
-
-            <div class="collection-page-card">
-                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48"
-                     alt="Training Wear">
-
-                <div class="collection-page-info">
-                    <h2>TRAINING WEAR</h2>
-                    <p>Designed for strength and performance.</p>
-                </div>
-            </div>
-
-            <div class="collection-page-card">
-                <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5"
-                     alt="Running Wear">
-
-                <div class="collection-page-info">
-                    <h2>RUNNING WEAR</h2>
-                    <p>Move freely. Go beyond your limits.</p>
-                </div>
-            </div>
-
-            <div class="collection-page-card">
-                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f"
-                     alt="Lifestyle Wear">
-
-                <div class="collection-page-info">
-                    <h2>LIFESTYLE WEAR</h2>
-                    <p>Sport-inspired style for everyday life.</p>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
+    </section>
 
 @endsection
