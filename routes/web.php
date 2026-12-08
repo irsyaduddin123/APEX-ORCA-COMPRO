@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\CompanyProfileController;
 use App\Http\Controllers\Admin\GalleryPageController;
 use App\Http\Controllers\Admin\HomePageController;
 use App\Http\Controllers\Admin\ContactPageController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -21,25 +23,11 @@ use Illuminate\Support\Facades\Route;
 
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
-// Route::get('/', function () {
-//     return view('home');
-// })->name('home');
 
-// About
-// Route::get('/about', function () {
-//     return view('about');
-// })->name('about');
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 
 // Collections
-Route::get('/collections', function () {
-    return view('collection');
-})->name('collections');
-
-// Contact
-// Route::get('/contact', function () {
-//     return view('contact');
-// })->name('contact');
+Route::get('/collections', [CollectionController::class, 'index'])->name('collections');
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 
@@ -110,6 +98,18 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
     Route::get('/collections', [CategoryController::class, 'index'])
         ->name('admin.collections');
+
+    Route::post('/products', [ProductController::class, 'store'])
+        ->name('admin.products.store');
+
+    Route::put('/products/{product}', [ProductController::class, 'update'])
+        ->name('admin.products.update');
+
+    Route::delete('/products/{product}', [ProductController::class, 'destroy'])
+        ->name('admin.products.destroy');
+    
+        Route::patch('/products/{product}/status', [ProductController::class, 'toggleStatus'])
+        ->name('admin.products.status');
 
     // Route::get('/company-profile', function () {
     //     return view('admin.company-profile');

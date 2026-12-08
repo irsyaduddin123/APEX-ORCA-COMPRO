@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -13,7 +14,9 @@ class CategoryController extends Controller
     {
         $categories = Category::latest()->get();
 
-        return view('admin.collections.index', compact('categories'));
+        $products = Product::with('category')->latest()->get();
+
+        return view('admin.collections.index', compact('categories', 'products'));
     }
 
     public function store(Request $request)
