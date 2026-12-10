@@ -128,7 +128,7 @@
 
                                     <a href="{{ route('admin.gallery.edit', $gallery->id) }}"
                                        class="btn btn-sm btn-primary mb-1">
-                                        Edit
+                                        <i class="nav icon fa fa-edit"></i>
                                     </a>
 
                                     <form action="{{ route('admin.gallery.destroy', $gallery->id) }}"
@@ -140,7 +140,7 @@
 
                                         <button type="submit"
                                                 class="btn btn-sm btn-danger mb-1">
-                                            Delete
+                                            <i class="nav icon fa fa-trash"></i> 
                                         </button>
                                     </form>
                                 </td>

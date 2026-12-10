@@ -53,7 +53,7 @@
                                         <td>
                                             <button class="btn btn-sm btn-warning" data-bs-toggle="modal"
                                                 data-bs-target="#editCategory{{ $category->id }}">
-                                                <i class="fas fa-edit"></i> Edit
+                                                <i class="fas fa-edit"></i> 
                                             </button>
 
                                             <form action="{{ route('admin.categories.destroy', $category->id) }}"
@@ -62,7 +62,7 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-danger">
-                                                    <i class="fas fa-trash"></i> Delete
+                                                    <i class="fas fa-trash"></i> 
                                                 </button>
                                             </form>
 
@@ -180,7 +180,7 @@
                                         <div class="d-flex gap-2">
                                             <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal"
                                                 data-bs-target="#editProductModal{{ $product->id }}">
-                                                <i class="fas fa-edit"></i>Edit
+                                                <i class="fas fa-edit"></i>
                                             </button>
 
                                             <form action="{{ route('admin.products.destroy', $product->id) }}"
@@ -189,7 +189,7 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-danger">
-                                                    <i class="fas fa-trash"></i>Delete
+                                                    <i class="fas fa-trash"></i>
                                                 </button>
                                             </form>
                                         </div>

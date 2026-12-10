@@ -24,7 +24,7 @@
         <div class="container">
 
             <a class="navbar-brand fw-bold" href="{{ url('/') }}">
-                APEX ORCA
+                {{  $profile->company_name }}
             </a>
 
             <button class="navbar-toggler" type="button"

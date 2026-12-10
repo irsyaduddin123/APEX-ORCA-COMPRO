@@ -111,21 +111,21 @@
 
             <a href="{{ route('admin.dashboard') }}"
                 class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                Dashboard
+                <i class="nav icon fas fa-dashboard"></i> Dashboard
             </a>
 
             <a href="{{ route('admin.home-page') }}"
                 class="{{ request()->routeIs('admin.home-page*') ? 'active' : '' }}">
-                Home Page
+                <i class="nav icon fa fa-home"></i> Home Page
             </a>
 
             <a href="{{ route('admin.company-profile') }}"
                 class="{{ request()->routeIs('admin.company-profile*') ? 'active' : '' }}">
-                Company Profile
+                <i class="nav icon fa fa-building"></i> Company Profile
             </a>
             <a href="{{ route('admin.about-page') }}"
                 class="{{ request()->routeIs('admin.about-page*') ? 'active' : '' }}">
-                About Page
+                <i class="nav icon fa fa-solid fa-info"></i> About Page
             </a>
 
 
