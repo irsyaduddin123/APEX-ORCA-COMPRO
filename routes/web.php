@@ -4,6 +4,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AboutPageController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CompanyProfileController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GalleryPageController;
 use App\Http\Controllers\Admin\HomePageController;
 use App\Http\Controllers\Admin\ContactPageController;
@@ -45,9 +46,8 @@ Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
 
 Route::middleware(['auth'])->prefix('admin')->group(function () {
 
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('admin.dashboard');
 
     Route::get('/home-page', [HomePageController::class, 'index'])
         ->name('admin.home-page');
@@ -112,39 +112,39 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
     Route::delete('/products/{product}', [ProductController::class, 'destroy'])
         ->name('admin.products.destroy');
-    
-        Route::patch('/products/{product}/status', [ProductController::class, 'toggleStatus'])
+
+    Route::patch('/products/{product}/status', [ProductController::class, 'toggleStatus'])
         ->name('admin.products.status');
 
     // Route::get('/company-profile', function () {
     //     return view('admin.company-profile');
     // })->name('admin.company-profile');
 
-        Route::get('/company-profile', [CompanyProfileController::class, 'index'])
+    Route::get('/company-profile', [CompanyProfileController::class, 'index'])
         ->name('admin.company-profile');
 
-        Route::put('/company-profile', [CompanyProfileController::class, 'update'])
+    Route::put('/company-profile', [CompanyProfileController::class, 'update'])
         ->name('admin.company-profile.update');
 
-        Route::get('/orders', [OrderController::class, 'index'])
+    Route::get('/orders', [OrderController::class, 'index'])
         ->name('admin.orders');
 
-        Route::get('/orders/create', [OrderController::class, 'create'])
+    Route::get('/orders/create', [OrderController::class, 'create'])
         ->name('admin.orders.create');
 
-        Route::post('/orders', [OrderController::class, 'store'])
+    Route::post('/orders', [OrderController::class, 'store'])
         ->name('admin.orders.store');
 
-        Route::get('/orders/{order}', [OrderController::class, 'show'])
+    Route::get('/orders/{order}', [OrderController::class, 'show'])
         ->name('admin.orders.show');
 
-        Route::patch('/orders/{order}/confirm', [OrderController::class, 'confirm'])
+    Route::patch('/orders/{order}/confirm', [OrderController::class, 'confirm'])
         ->name('admin.orders.confirm');
 
-        Route::patch('/orders/{order}/cancel', [OrderController::class, 'cancel'])
+    Route::patch('/orders/{order}/cancel', [OrderController::class, 'cancel'])
         ->name('admin.orders.cancel');
 
-        Route::get('/reports', [ReportController::class, 'index'])
+    Route::get('/reports', [ReportController::class, 'index'])
         ->name('admin.reports');
 });
 
