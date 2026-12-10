@@ -7,6 +7,8 @@
     <title>@yield('title', 'Admin Dashboard') | APEX ORCA</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,26 +128,28 @@
                 About Page
             </a>
 
-            <li class="nav-item">
-                <a href="{{ route('admin.contact-page') }}"
-                    class="nav-link {{ request()->routeIs('admin.contact-page*') ? 'active' : '' }}">
-                    <i class="nav-icon fas fa-address-book"></i>
-                    <p>Contact Page</p>
-                </a>
-            </li>
 
-            <li class="nav-item">
-                <a href="{{ route('admin.gallery') }}"
-                    class="nav-link {{ request()->routeIs('admin.gallery*') ? 'active' : '' }}">
-                    <i class="nav-icon fas fa-images"></i>
-                    <p>Gallery</p>
-                </a>
-            </li>
+            <a href="{{ route('admin.contact-page') }}"
+                class="nav-link {{ request()->routeIs('admin.contact-page*') ? 'active' : '' }}">
+                <i class="nav-icon fas fa-address-book"></i> Contact Page
+            </a>
+
+
+            <a href="{{ route('admin.gallery') }}"
+                class="nav-link {{ request()->routeIs('admin.gallery*') ? 'active' : '' }}">
+                <i class="nav-icon fas fa-images"></i> Gallery
+            </a>
 
             <a href="{{ route('admin.collections') }}"
                 class="nav-link {{ request()->routeIs('admin.collections*') ? 'active' : '' }}">
-                <i class="fas fa-layer-group nav-icon"></i>
-                <p>Collections</p>
+                <i class="fas fa-layer-group nav-icon"></i> Collection
+  
+            </a>
+
+            <a href="{{ route('admin.orders') }}"
+                class="nav-link {{ request()->routeIs('admin.orders') ? 'active' : '' }}">
+
+                <i class="nav-icon fas fa-shopping-cart"></i> Order
             </a>
             <a href="#">Settings</a>
 
