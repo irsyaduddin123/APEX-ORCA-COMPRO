@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
-use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
@@ -20,20 +20,46 @@ class ProductController extends Controller
             'discount_price' => 'nullable|numeric|min:0|lt:price',
             'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'stock' => 'required|integer|min:0',
-            'sizes' => 'nullable|array',
-            'sizes.*' => 'required|in:S,M,L,XL,XXL',
+
+            'sizes' => 'required|array|min:1',
+            'sizes.*.size' => 'required|string|max:50|distinct:ignore_case',
+            'sizes.*.stock' => 'required|integer|min:0',
         ]);
 
-        $validated['slug'] = Str::slug($validated['name']);
-        $validated['sizes'] = $validated['sizes'] ?? [];
+        DB::transaction(function () use ($request, $validated) {
 
-        if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')
-                ->store('products', 'public');
-        }
+            $sizes = collect($validated['sizes'])
+                ->map(function ($item) {
+                    return [
+                        'size' => trim($item['size']),
+                        'stock' => (int) $item['stock'],
+                    ];
+                });
 
-        Product::create($validated);
+            $totalStock = $sizes->sum('stock');
+
+            $productData = [
+                'category_id' => $validated['category_id'],
+                'name' => $validated['name'],
+                'slug' => Str::slug($validated['name']),
+                'price' => $validated['price'],
+                'discount_price' => $validated['discount_price'] ?? null,
+                'description' => $validated['description'] ?? null,
+                'stock' => $totalStock,
+                'sizes' => $sizes->pluck('size')->values()->all(),
+            ];
+
+            if ($request->hasFile('image')) {
+                $productData['image'] = $request->file('image')
+                    ->store('products', 'public');
+            }
+
+            $product = Product::create($productData);
+
+            foreach ($sizes as $item) {
+                $product->productSizes()->create($item);
+            }
+        });
 
         return redirect()->route('admin.collections')
             ->with('success', 'Produk berhasil ditambahkan.');
@@ -48,24 +74,53 @@ class ProductController extends Controller
             'discount_price' => 'nullable|numeric|min:0|lt:price',
             'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'stock' => 'required|integer|min:0',
-            'sizes' => 'nullable|array',
-            'sizes.*' => 'required|in:S,M,L,XL,XXL',
+
+            'sizes' => 'required|array|min:1',
+            'sizes.*.size' => 'required|string|max:50|distinct:ignore_case',
+            'sizes.*.stock' => 'required|integer|min:0',
         ]);
 
-        $validated['slug'] = Str::slug($validated['name']);
-        $validated['sizes'] = $validated['sizes'] ?? [];
+        DB::transaction(function () use ($request, $product, $validated) {
 
-        if ($request->hasFile('image')) {
-            if ($product->image) {
-                Storage::disk('public')->delete($product->image);
+            $sizes = collect($validated['sizes'])
+                ->map(function ($item) {
+                    return [
+                        'size' => trim($item['size']),
+                        'stock' => (int) $item['stock'],
+                    ];
+                });
+
+            $totalStock = $sizes->sum('stock');
+
+            $productData = [
+                'category_id' => $validated['category_id'],
+                'name' => $validated['name'],
+                'slug' => Str::slug($validated['name']),
+                'price' => $validated['price'],
+                'discount_price' => $validated['discount_price'] ?? null,
+                'description' => $validated['description'] ?? null,
+                'stock' => $totalStock,
+                'sizes' => $sizes->pluck('size')->values()->all(),
+            ];
+
+            if ($request->hasFile('image')) {
+                if ($product->image) {
+                    Storage::disk('public')->delete($product->image);
+                }
+
+                $productData['image'] = $request->file('image')
+                    ->store('products', 'public');
             }
 
-            $validated['image'] = $request->file('image')
-                ->store('products', 'public');
-        }
+            $product->update($productData);
 
-        $product->update($validated);
+            // Sinkronkan stok setiap ukuran
+            $product->productSizes()->delete();
+
+            foreach ($sizes as $item) {
+                $product->productSizes()->create($item);
+            }
+        });
 
         return redirect()->route('admin.collections')
             ->with('success', 'Produk berhasil diperbarui.');

@@ -14,7 +14,7 @@ class CategoryController extends Controller
     {
         $categories = Category::latest()->get();
 
-        $products = Product::with('category')->latest()->get();
+        $products = Product::with('category','productSizes')->latest()->get();
 
         return view('admin.collections.index', compact('categories', 'products'));
     }

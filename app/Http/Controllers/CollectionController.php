@@ -8,28 +8,67 @@ use Illuminate\Http\Request;
 
 class CollectionController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $categories = Category::where('is_active', true)->with(['products'=> function($query) {
-            $query->where('is_active', true);
-        }])->get();
+        // Mengambil kategori aktif
+        $categories = Category::where('is_active', true)
+            ->with([
+                'products' => function ($query) {
+                    $query->where('is_active', true)
+                        ->with('productSizes');
+                }
+            ])
+            ->get();
 
-        $selectedCategory = request()->query('category');
+        // Filter kategori
+        $selectedCategory = $request->query('category');
 
-        // dd($selectedCategory);
+        // Pencarian produk
+        $search = $request->query('search');
 
-        $productsQuery = Product::with('category')->where('is_active', true);
+        // Sorting produk
+        $sort = $request->query('sort', 'latest');
 
+        // Query produk aktif
+        $productsQuery = Product::with(['category', 'productSizes'])
+            ->where('is_active', true);
+
+        // Filter berdasarkan kategori
         if ($selectedCategory) {
             $productsQuery->whereHas('category', function ($query) use ($selectedCategory) {
-                $query->where('slug', $selectedCategory)->where('is_active', true);
+                $query->where('slug', $selectedCategory)
+                    ->where('is_active', true);
             });
         }
 
-        // $products = Product::with('category')->where('is_active', true)->latest()->get();
+        // Pencarian berdasarkan nama produk
+        if ($search) {
+            $productsQuery->where('name', 'LIKE', '%' . $search . '%');
+        }
 
-        $products = $productsQuery->latest()->get();
-        
-        return view('collection', compact('categories', 'products', 'selectedCategory'));
+        // Pengurutan produk
+        switch ($sort) {
+            case 'price_low':
+                $productsQuery->orderByRaw('COALESCE(discount_price, price) ASC');
+                break;
+
+            case 'price_high':
+                $productsQuery->orderByRaw('COALESCE(discount_price, price) DESC');
+                break;
+
+            default:
+                $productsQuery->latest();
+                break;
+        }
+
+        $products = $productsQuery->get();
+
+        return view('collection', compact(
+            'categories',
+            'products',
+            'selectedCategory',
+            'search',
+            'sort'
+        ));
     }
 }

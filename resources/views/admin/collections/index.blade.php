@@ -140,7 +140,23 @@
                                             Rp {{ number_format($product->price, 0, ',', '.') }}
                                         @endif
                                     </td>
-                                    <td>{{ $product->stock }}</td>
+                                    <td>
+                                        @php
+                                            $totalStock = $product->productSizes->sum('stock');
+                                        @endphp
+
+                                        <strong>{{ $totalStock }}</strong>
+
+                                        @if ($product->productSizes->isNotEmpty())
+                                            <div class="mt-1">
+                                                @foreach ($product->productSizes as $item)
+                                                    <small class="d-block text-muted">
+                                                        {{ $item->size }}: {{ $item->stock }} pcs
+                                                    </small>
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                    </td>
                                     <td>
                                         @if ($product->is_active)
                                             <span class="badge bg-success">Active</span>
@@ -281,33 +297,55 @@
                                 </div>
                             </div>
 
-                            <div class="mb-3">
-                                <label class="form-label">Stock</label>
-                                <input type="number" name="stock" class="form-control" value="{{ $product->stock }}"
-                                    min="0" required>
-                            </div>
-                            {{-- Product Sizes --}}
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">Available Sizes</label>
 
-                                <div class="d-flex flex-wrap gap-3">
-                                    @foreach (['S', 'M', 'L', 'XL', 'XXL'] as $size)
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" name="sizes[]"
-                                                value="{{ $size }}"
-                                                id="edit_size_{{ $product->id }}_{{ $size }}"
-                                                {{ in_array($size, $product->sizes ?? []) ? 'checked' : '' }}>
+                            {{-- Stock per Size --}}
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Size & Stock</label>
 
-                                            <label class="form-check-label"
-                                                for="edit_size_{{ $product->id }}_{{ $size }}">
-                                                {{ $size }}
-                                            </label>
+                                @php
+                                    $existingSizes = $product->productSizes->isNotEmpty()
+                                        ? $product->productSizes
+                                        : collect($product->sizes ?? [])->map(function ($size) {
+                                            return (object) [
+                                                'size' => $size,
+                                                'stock' => 0,
+                                            ];
+                                        });
+                                @endphp
+
+                                <div class="size-stock-container" data-next-index="{{ $existingSizes->count() }}">
+
+                                    @foreach ($existingSizes as $index => $item)
+                                        <div class="row g-2 mb-2 size-stock-row">
+                                            <div class="col-6">
+                                                <input type="text" name="sizes[{{ $index }}][size]"
+                                                    class="form-control" value="{{ $item->size }}"
+                                                    placeholder="Contoh: S atau 120 cm" required>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <input type="number" name="sizes[{{ $index }}][stock]"
+                                                    class="form-control" value="{{ $item->stock }}" min="0"
+                                                    placeholder="Stok" required>
+                                            </div>
+
+                                            <div class="col-2">
+                                                <button type="button" class="btn btn-danger w-100 remove-size-row">
+                                                    <i class="fas fa-trash">Delete</i>
+                                                </button>
+                                            </div>
                                         </div>
                                     @endforeach
+
                                 </div>
 
-                                <small class="text-muted">
-                                    Select the sizes available for this product.
+                                <button type="button" class="btn btn-sm btn-outline-primary add-size-row mt-2">
+                                    <i class="fas fa-plus me-1"></i> Add Size
+                                </button>
+
+                                <small class="text-muted d-block mt-2">
+                                    Masukkan ukuran dan stok masing-masing ukuran.
+                                    Contoh: S, M, L atau 120 cm, 130 cm.
                                 </small>
                             </div>
 
@@ -420,33 +458,41 @@
                             </div>
                         </div>
 
+
+                        {{-- Stock per Size --}}
                         <div class="mb-3">
-                            <label class="form-label">Stock</label>
-                            <input type="number" name="stock" class="form-control" min="0" value="0"
-                                required>
-                        </div>
+                            <label class="form-label fw-semibold">Size & Stock</label>
 
-                        {{-- Product Sizes --}}
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Available Sizes</label>
-
-                            <div class="d-flex flex-wrap gap-3">
-                                @foreach (['S', 'M', 'L', 'XL', 'XXL'] as $size)
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" name="sizes[]"
-                                            value="{{ $size }}" id="add_size_{{ $size }}">
-
-                                        <label class="form-check-label" for="add_size_{{ $size }}">
-                                            {{ $size }}
-                                        </label>
+                            <div class="size-stock-container" data-next-index="1">
+                                <div class="row g-2 mb-2 size-stock-row">
+                                    <div class="col-6">
+                                        <input type="text" name="sizes[0][size]" class="form-control"
+                                            placeholder="Contoh: S atau 120 cm" required>
                                     </div>
-                                @endforeach
+
+                                    <div class="col-4">
+                                        <input type="number" name="sizes[0][stock]" class="form-control"
+                                            placeholder="Stok" min="0" value="0" required>
+                                    </div>
+
+                                    <div class="col-2">
+                                        <button type="button" class="btn btn-danger w-100 remove-size-row">
+                                            <i class="fas fa-trash">Delete</i>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
 
-                            <small class="text-muted">
-                                Select the sizes available for this product.
+                            <button type="button" class="btn btn-sm btn-outline-primary add-size-row mt-2">
+                                <i class="fas fa-plus me-1"></i> Add Size
+                            </button>
+
+                            <small class="text-muted d-block mt-2">
+                                Masukkan ukuran dan stok masing-masing ukuran.
+                                Contoh: S, M, L atau 120 cm, 130 cm.
                             </small>
                         </div>
+
 
                         <div class="mb-3">
                             <label class="form-label">Product Image</label>
@@ -469,5 +515,74 @@
             </div>
         </div>
     </div>
+
+
+    <script>
+        document.addEventListener('click', function(event) {
+
+            // Tambah ukuran
+            const addButton = event.target.closest('.add-size-row');
+
+            if (addButton) {
+                const wrapper = addButton.closest('.mb-3');
+                const container = wrapper.querySelector('.size-stock-container');
+
+                let index = parseInt(container.dataset.nextIndex || 0);
+
+                container.dataset.nextIndex = index + 1;
+
+                const row = document.createElement('div');
+
+                row.className = 'row g-2 mb-2 size-stock-row';
+
+                row.innerHTML = `
+                <div class="col-6">
+                    <input type="text"
+                        name="sizes[${index}][size]"
+                        class="form-control"
+                        placeholder="Contoh: S atau 120 cm"
+                        required>
+                </div>
+
+                <div class="col-4">
+                    <input type="number"
+                        name="sizes[${index}][stock]"
+                        class="form-control"
+                        placeholder="Stok"
+                        min="0"
+                        value="0"
+                        required>
+                </div>
+
+                <div class="col-2">
+                    <button type="button"
+                        class="btn btn-danger w-100 remove-size-row">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+
+                container.appendChild(row);
+            }
+
+            // Hapus ukuran
+            const removeButton = event.target.closest('.remove-size-row');
+
+            if (removeButton) {
+                const container = removeButton.closest('.size-stock-container');
+                const rows = container.querySelectorAll('.size-stock-row');
+                const currentRow = removeButton.closest('.size-stock-row');
+
+                if (rows.length > 1) {
+                    currentRow.remove();
+                } else {
+                    currentRow.querySelectorAll('input').forEach(input => {
+                        input.value = input.type === 'number' ? 0 : '';
+                    });
+                }
+            }
+        });
+    </script>
+
 
 @endsection
