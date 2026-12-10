@@ -151,6 +151,11 @@
 
                 <i class="nav-icon fas fa-shopping-cart"></i> Order
             </a>
+
+            <a href="{{ route('admin.reports') }}"
+                class="nav-link {{ request()->routeIs('admin.reports') ? 'active' : '' }}">
+                <i class="nav-icon fas fa-chart-bar"></i> Reports
+            </a>
             <a href="#">Settings</a>
 
         </div>
@@ -180,6 +185,8 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @stack('scripts')
 </body>
 
 </html>

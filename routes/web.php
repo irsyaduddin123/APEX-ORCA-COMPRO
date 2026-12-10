@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\HomePageController;
 use App\Http\Controllers\Admin\ContactPageController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ReportController;
 use \App\Http\Controllers\ProductDetailController;
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\ContactController;
@@ -142,6 +143,9 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
         Route::patch('/orders/{order}/cancel', [OrderController::class, 'cancel'])
         ->name('admin.orders.cancel');
+
+        Route::get('/reports', [ReportController::class, 'index'])
+        ->name('admin.reports');
 });
 
 
